@@ -201,10 +201,7 @@ def _check_startlist_file(
     filename = f"{event_id}_startlist_{race_number}.yaml"
     file_path = year_dir / filename
     if not file_path.exists():
-        # Fallback to _startlist_1.yaml if race_number != 1 but only 1 exists
-        file_path = year_dir / f"{event_id}_startlist_1.yaml"
-        if not file_path.exists():
-            return []
+        return []
 
     try:
         with file_path.open("r", encoding="utf-8") as f:

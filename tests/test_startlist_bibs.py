@@ -196,9 +196,15 @@ def test_cli_contract_range_stdout_json(capsys, monkeypatch):
     assert any("Signe Feil" in r["name"] for r in payload)
 
 
-def test_cli_contract_no_matches_returns_empty_json_list(capsys, monkeypatch):
+def test_cli_contract_no_matches_returns_empty_json_list(capsys, monkeypatch, tmp_path):
     """Verify CLI interface returns empty JSON list when no matches are found."""
-    monkeypatch.setattr(sys, "argv", ["startlist_bibs.py", "2026-08-26", "999999"])
+    data_dir = tmp_path / "events"
+    data_dir.mkdir()
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        ["startlist_bibs.py", "2026-08-26", "999999", "--data-dir", str(data_dir)],
+    )
     main()
 
     captured = capsys.readouterr()
